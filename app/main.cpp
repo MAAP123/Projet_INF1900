@@ -17,29 +17,29 @@
 #include <stdlib.h>
 #include <util/delay.h>
 
-constexpr uint8_t kFollowSpeed          = 100;
-constexpr uint8_t kMaxTurnSpeed         = 150;
-constexpr uint8_t kScanSpeed            = 100;
-constexpr uint8_t kRotationSpeed        = 120;
-constexpr uint8_t kPoleApproachSpeed    = 90;
-constexpr uint8_t kMaxPwmValue          = 255;
+constexpr uint8_t kFollowSpeed = 100;
+constexpr uint8_t kMaxTurnSpeed = 150;
+constexpr uint8_t kScanSpeed = 100;
+constexpr uint8_t kRotationSpeed = 120;
+constexpr uint8_t kPoleApproachSpeed = 90;
+constexpr uint8_t kMaxPwmValue = 255;
 
-constexpr uint16_t kMainLoopPeriodMs              = 10;
-constexpr uint16_t kStartupDurationMs             = 2000;
-constexpr uint16_t kGapForwardSearchDurationMs    = 850;
-constexpr uint16_t kLeftScanDurationMs            = 1200;
-constexpr uint16_t kRightScanDurationMs           = 2400;
-constexpr uint16_t kIgnoreRectangleDurationMs     = 250;
-constexpr uint16_t kDiodePoleInitialPauseMs       = 1000;
-constexpr uint16_t kShortForwardKickMs            = 20;
-constexpr uint16_t kPiezoPolePauseMs              = 1500;
-constexpr uint16_t kSwitchPolePauseMs             = 1500;
-constexpr uint16_t kSwitchPolePostRotateWaitMs    = 2000;
-constexpr uint16_t kPostObstacleWaitMs            = 2000;
-constexpr uint16_t kUnknownSymbolStopMs           = 50;
-constexpr uint16_t kPostSwitchFollowDurationMs    = 1000;
-constexpr uint16_t kReportBlinkHalfPeriodMs       = 250;
-constexpr uint32_t kIrPathClearTimeoutCycles      = 40000UL;
+constexpr uint16_t kMainLoopPeriodMs = 10;
+constexpr uint16_t kStartupDurationMs = 2000;
+constexpr uint16_t kGapForwardSearchDurationMs = 850;
+constexpr uint16_t kLeftScanDurationMs = 1200;
+constexpr uint16_t kRightScanDurationMs = 2400;
+constexpr uint16_t kIgnoreRectangleDurationMs = 250;
+constexpr uint16_t kDiodePoleInitialPauseMs = 1000;
+constexpr uint16_t kShortForwardKickMs = 20;
+constexpr uint16_t kPiezoPolePauseMs = 1500;
+constexpr uint16_t kSwitchPolePauseMs = 1500;
+constexpr uint16_t kSwitchPolePostRotateWaitMs = 2000;
+constexpr uint16_t kPostObstacleWaitMs = 2000;
+constexpr uint16_t kUnknownSymbolStopMs = 50;
+constexpr uint16_t kPostSwitchFollowDurationMs = 1000;
+constexpr uint16_t kReportBlinkHalfPeriodMs = 250;
+constexpr uint32_t kIrPathClearTimeoutCycles = 40000UL;
 
 constexpr uint16_t kStartupIterations =
     kStartupDurationMs / kMainLoopPeriodMs;
@@ -59,16 +59,16 @@ constexpr uint16_t kPath1EepromAddress = 0x0000;
 constexpr uint16_t kPath2EepromAddress = 0x0001;
 constexpr uint16_t kPath3EepromAddress = 0x0002;
 
-constexpr uint8_t kVisitedMask      = 0x80;
-constexpr uint8_t kDirectionMask    = 0x40;
-constexpr uint8_t kPartialMask      = 0x20;
-constexpr uint8_t kPoleMaskBits     = 0x18;
-constexpr uint8_t kPathIdMask       = 0x07;
-constexpr uint8_t kPoleMaskShift    = 3;
-constexpr uint8_t kPole1BitMask     = 0x01;
-constexpr uint8_t kPole2BitMask     = 0x02;
-constexpr uint8_t kDirectionBitPos  = 6;
-constexpr uint8_t kPartialBitPos    = 5;
+constexpr uint8_t kVisitedMask = 0x80;
+constexpr uint8_t kDirectionMask = 0x40;
+constexpr uint8_t kPartialMask = 0x20;
+constexpr uint8_t kPoleMaskBits = 0x18;
+constexpr uint8_t kPathIdMask = 0x07;
+constexpr uint8_t kPoleMaskShift = 3;
+constexpr uint8_t kPole1BitMask = 0x01;
+constexpr uint8_t kPole2BitMask = 0x02;
+constexpr uint8_t kDirectionBitPos = 6;
+constexpr uint8_t kPartialBitPos = 5;
 
 // Path IDs
 constexpr uint8_t kPathId1 = 1;
@@ -76,28 +76,30 @@ constexpr uint8_t kPathId2 = 2;
 constexpr uint8_t kPathId3 = 3;
 
 // Divers
-constexpr uint8_t  kSymbolHistorySize          = 4;
-constexpr uint8_t  kUtoaBufferSize             = 10;
-constexpr uint8_t  kPercentMax                 = 100;
-constexpr uint8_t  kPathDrawingMiddleRowIndex  = 2;
-constexpr uint8_t  kPathDrawingRowCount        = 5;
-constexpr uint8_t  kNoLineMask                 = 0x00;
-constexpr uint16_t kUartBaudRate               = 2400;
-constexpr uint8_t  kPwmTimerTop                = 255;
-constexpr uint8_t  kPwmTimerPrescaler          = 64;
+constexpr uint8_t kSymbolHistorySize = 4;
+constexpr uint8_t kUtoaBufferSize = 10;
+constexpr uint8_t kPercentMax = 100;
+constexpr uint8_t kPathDrawingMiddleRowIndex = 2;
+constexpr uint8_t kPathDrawingRowCount = 5;
+constexpr uint8_t kNoLineMask = 0x00;
+constexpr uint16_t kUartBaudRate = 2400;
+constexpr uint8_t kPwmTimerTop = 255;
+constexpr uint8_t kPwmTimerPrescaler = 64;
 
 using namespace symbol;
 
 uint8_t identifyPath(const Symbol *history,
                      uint8_t symbolCount,
                      bool sawPole1,
-                     bool sawPole2) {
-  uint8_t pathId    = 0;
+                     bool sawPole2)
+{
+  uint8_t pathId = 0;
   uint8_t direction = 0;
-  uint8_t poleMask  = 0;
+  uint8_t poleMask = 0;
   uint8_t isPartial = 0;
 
-  if (symbolCount >= 2) {
+  if (symbolCount >= 2)
+  {
     Symbol s1 = history[0];
     Symbol s2 = history[1];
     Symbol s3 = (symbolCount >= 3) ? history[2] : Symbol::NONE;
@@ -106,82 +108,115 @@ uint8_t identifyPath(const Symbol *history,
     bool s2IsSwitch = (s2 == Symbol::SWITCH_LEFT || s2 == Symbol::SWITCH_RIGHT);
     bool s3IsSwitch = (s3 == Symbol::SWITCH_LEFT || s3 == Symbol::SWITCH_RIGHT);
 
-    if (s1IsSwitch && s2 == Symbol::TRIANGLE) {
-      pathId    = kPathId1;
+    if (s1IsSwitch && s2 == Symbol::TRIANGLE)
+    {
+      pathId = kPathId1;
       direction = 0;
-      if (sawPole1) {
+      if (sawPole1)
+      {
         poleMask |= kPole1BitMask;
       }
-    } else if (s1 == Symbol::TRIANGLE && s2IsSwitch) {
-      pathId    = kPathId1;
+    }
+    else if (s1 == Symbol::TRIANGLE && s2IsSwitch)
+    {
+      pathId = kPathId1;
       direction = 1;
-      if (sawPole1) {
+      if (sawPole1)
+      {
         poleMask |= kPole1BitMask;
       }
-    } else if (s1 == Symbol::CIRCLE && s2 == Symbol::TRIANGLE &&
-               s3 == Symbol::RECTANGLE) {
-      pathId    = kPathId2;
+    }
+    else if (s1 == Symbol::CIRCLE && s2 == Symbol::TRIANGLE &&
+             s3 == Symbol::RECTANGLE)
+    {
+      pathId = kPathId2;
       direction = 0;
-      if (sawPole1) {
+      if (sawPole1)
+      {
         poleMask |= kPole1BitMask;
       }
-      if (sawPole2) {
+      if (sawPole2)
+      {
         poleMask |= kPole2BitMask;
       }
-    } else if (s1 == Symbol::RECTANGLE && s2 == Symbol::TRIANGLE &&
-               s3 == Symbol::CIRCLE) {
-      pathId    = kPathId2;
+    }
+    else if (s1 == Symbol::RECTANGLE && s2 == Symbol::TRIANGLE &&
+             s3 == Symbol::CIRCLE)
+    {
+      pathId = kPathId2;
       direction = 1;
-      if (sawPole1) {
+      if (sawPole1)
+      {
         poleMask |= kPole2BitMask;
       }
-      if (sawPole2) {
+      if (sawPole2)
+      {
         poleMask |= kPole1BitMask;
       }
-    } else if (s1 == Symbol::TRIANGLE && s2 == Symbol::RECTANGLE) {
-      pathId    = kPathId2;
-      direction = 0;
-      isPartial = 1;
-      if (sawPole1) {
-        poleMask |= kPole2BitMask;
-      }
-    } else if (s1 == Symbol::TRIANGLE && s2 == Symbol::CIRCLE) {
-      pathId    = kPathId2;
-      direction = 1;
-      isPartial = 1;
-      if (sawPole1) {
-        poleMask |= kPole1BitMask;
-      }
-    } else if (s1 == Symbol::RECTANGLE && s2 == Symbol::CIRCLE && s3IsSwitch) {
-      pathId    = kPathId3;
-      direction = 0;
-      if (sawPole1) {
-        poleMask |= kPole1BitMask;
-      }
-      if (sawPole2) {
-        poleMask |= kPole2BitMask;
-      }
-    } else if (s1IsSwitch && s2 == Symbol::CIRCLE && s3 == Symbol::RECTANGLE) {
-      pathId    = kPathId3;
-      direction = 1;
-      if (sawPole1) {
-        poleMask |= kPole2BitMask;
-      }
-      if (sawPole2) {
-        poleMask |= kPole1BitMask;
-      }
-    } else if (s1 == Symbol::CIRCLE && s2IsSwitch) {
-      pathId    = kPathId3;
+    }
+    else if (s1 == Symbol::TRIANGLE && s2 == Symbol::RECTANGLE)
+    {
+      pathId = kPathId2;
       direction = 0;
       isPartial = 1;
-      if (sawPole1) {
+      if (sawPole1)
+      {
         poleMask |= kPole2BitMask;
       }
-    } else if (s1 == Symbol::CIRCLE && s2 == Symbol::RECTANGLE) {
-      pathId    = kPathId3;
+    }
+    else if (s1 == Symbol::TRIANGLE && s2 == Symbol::CIRCLE)
+    {
+      pathId = kPathId2;
       direction = 1;
       isPartial = 1;
-      if (sawPole1) {
+      if (sawPole1)
+      {
+        poleMask |= kPole1BitMask;
+      }
+    }
+    else if (s1 == Symbol::RECTANGLE && s2 == Symbol::CIRCLE && s3IsSwitch)
+    {
+      pathId = kPathId3;
+      direction = 0;
+      if (sawPole1)
+      {
+        poleMask |= kPole1BitMask;
+      }
+      if (sawPole2)
+      {
+        poleMask |= kPole2BitMask;
+      }
+    }
+    else if (s1IsSwitch && s2 == Symbol::CIRCLE && s3 == Symbol::RECTANGLE)
+    {
+      pathId = kPathId3;
+      direction = 1;
+      if (sawPole1)
+      {
+        poleMask |= kPole2BitMask;
+      }
+      if (sawPole2)
+      {
+        poleMask |= kPole1BitMask;
+      }
+    }
+    else if (s1 == Symbol::CIRCLE && s2IsSwitch)
+    {
+      pathId = kPathId3;
+      direction = 0;
+      isPartial = 1;
+      if (sawPole1)
+      {
+        poleMask |= kPole2BitMask;
+      }
+    }
+    else if (s1 == Symbol::CIRCLE && s2 == Symbol::RECTANGLE)
+    {
+      pathId = kPathId3;
+      direction = 1;
+      isPartial = 1;
+      if (sawPole1)
+      {
         poleMask |= kPole1BitMask;
       }
     }
@@ -195,50 +230,104 @@ uint8_t identifyPath(const Symbol *history,
   return encoded;
 }
 
-void printSymbolRow(Symbol symbol, int row) {
-  switch (symbol) {
+void printSymbolRow(Symbol symbol, int row)
+{
+  switch (symbol)
+  {
   case Symbol::RECTANGLE:
-    switch (row) {
-    case 0: uart::puts(" ┌──┐  "); break;
-    case 1: uart::puts("││  ││ "); break;
-    case 2: uart::puts("││  ││ "); break;
-    case 3: uart::puts("││  ││ "); break;
-    case 4: uart::puts(" └──┘  "); break;
-    default: uart::puts("       "); break;
+    switch (row)
+    {
+    case 0:
+      uart::puts(" ┌──┐  ");
+      break;
+    case 1:
+      uart::puts("││  ││ ");
+      break;
+    case 2:
+      uart::puts("││  ││ ");
+      break;
+    case 3:
+      uart::puts("││  ││ ");
+      break;
+    case 4:
+      uart::puts(" └──┘  ");
+      break;
+    default:
+      uart::puts("       ");
+      break;
     }
     break;
 
   case Symbol::TRIANGLE:
-    switch (row) {
-    case 0: uart::puts("       "); break;
-    case 1: uart::puts("│\\ │   "); break;
-    case 2: uart::puts("│ \\│   "); break;
-    case 3: uart::puts("│ /│   "); break;
-    case 4: uart::puts("│/ │   "); break;
-    default: uart::puts("       "); break;
+    switch (row)
+    {
+    case 0:
+      uart::puts("       ");
+      break;
+    case 1:
+      uart::puts("│\\ │   ");
+      break;
+    case 2:
+      uart::puts("│ \\│   ");
+      break;
+    case 3:
+      uart::puts("│ //│   ");
+      break;
+    case 4:
+      uart::puts("│// │   ");
+      break;
+    default:
+      uart::puts("       ");
+      break;
     }
     break;
 
   case Symbol::CIRCLE:
-    switch (row) {
-    case 0: uart::puts("  ──   "); break;
-    case 1: uart::puts(" /  \\  "); break;
-    case 2: uart::puts("(    )"); break;
-    case 3: uart::puts(" \\  /"); break;
-    case 4: uart::puts("  ──   "); break;
-    default: uart::puts("       "); break;
+    switch (row)
+    {
+    case 0:
+      uart::puts("  ──   ");
+      break;
+    case 1:
+      uart::puts(" /  \\  ");
+      break;
+    case 2:
+      uart::puts("(    )");
+      break;
+    case 3:
+      uart::puts(" \\  /");
+      break;
+    case 4:
+      uart::puts("  ──   ");
+      break;
+    default:
+      uart::puts("       ");
+      break;
     }
     break;
 
   case Symbol::SWITCH_LEFT:
   case Symbol::SWITCH_RIGHT:
-    switch (row) {
-    case 0: uart::puts("   ╱   "); break;
-    case 1: uart::puts("  ╱    "); break;
-    case 2: uart::puts("─╱     "); break;
-    case 3: uart::puts("       "); break;
-    case 4: uart::puts("       "); break;
-    default: uart::puts("       "); break;
+    switch (row)
+    {
+    case 0:
+      uart::puts("   ╱   ");
+      break;
+    case 1:
+      uart::puts("  ╱    ");
+      break;
+    case 2:
+      uart::puts("─╱     ");
+      break;
+    case 3:
+      uart::puts("       ");
+      break;
+    case 4:
+      uart::puts("       ");
+      break;
+    default:
+      uart::puts("       ");
+      break;
     }
     break;
 
@@ -248,18 +337,27 @@ void printSymbolRow(Symbol symbol, int row) {
   }
 }
 
-void printGapRow(int row, bool hasPole, bool hasArrow, bool arrowDir) {
-  if (row == kPathDrawingMiddleRowIndex) {
+void printGapRow(int row, bool hasPole, bool hasArrow, bool arrowDir)
+{
+  if (row == kPathDrawingMiddleRowIndex)
+  {
     uart::puts("──");
-    if (hasArrow) {
+    if (hasArrow)
+    {
       uart::puts(arrowDir ? "<<<" : ">>>");
-    } else if (hasPole) {
+    }
+    else if (hasPole)
+    {
       uart::puts("(0)");
-    } else {
+    }
+    else
+    {
       uart::puts("───");
     }
     uart::puts("──");
-  } else {
+  }
+  else
+  {
     uart::puts("       ");
   }
 }
@@ -268,7 +366,8 @@ void printPathReport(uint8_t pathId,
                      uint8_t direction,
                      bool visited,
                      uint8_t poleMask,
-                     bool isPartial) {
+                     bool isPartial)
+{
 
   bool showStartAt0 = visited && (direction == 0) && !isPartial;
   bool showStartAt1 = visited && (direction == 0) && isPartial;
@@ -279,7 +378,8 @@ void printPathReport(uint8_t pathId,
   Symbol sym2 = Symbol::NONE;
   Symbol sym3 = Symbol::NONE;
 
-  switch (pathId) {
+  switch (pathId)
+  {
   case kPathId1:
     sym1 = Symbol::RECTANGLE;
     sym2 = Symbol::SWITCH_LEFT;
@@ -302,41 +402,54 @@ void printPathReport(uint8_t pathId,
     break;
   }
 
-  for (int row = 0; row < kPathDrawingRowCount; row++) {
+  for (int row = 0; row < kPathDrawingRowCount; row++)
+  {
 
-    if (row == kPathDrawingMiddleRowIndex) {
-      if (showStartAt0) {
+    if (row == kPathDrawingMiddleRowIndex)
+    {
+      if (showStartAt0)
+      {
         uart::puts(">>>");
-      } else {
+      }
+      else
+      {
         uart::puts("   ");
       }
       uart::puts("──");
-    } else {
+    }
+    else
+    {
       uart::puts("     ");
     }
 
     printSymbolRow(sym1, row);
 
-    bool hasPole1  = (poleMask & kPole1BitMask);
+    bool hasPole1 = (poleMask & kPole1BitMask);
     bool arrowGap1 = showStartAt1;
     printGapRow(row, hasPole1, arrowGap1, false);
 
     printSymbolRow(sym2, row);
 
-    bool hasPole2  = (poleMask & kPole2BitMask);
+    bool hasPole2 = (poleMask & kPole2BitMask);
     bool arrowGap2 = showStartAt2;
     printGapRow(row, hasPole2, arrowGap2, true);
 
     printSymbolRow(sym3, row);
 
-    if (row == kPathDrawingMiddleRowIndex) {
+    if (row == kPathDrawingMiddleRowIndex)
+    {
       uart::puts("──");
-      if (showStartAt3) {
+      if (showStartAt3)
+      {
         uart::puts("<<<");
-      } else {
+      }
+      else
+      {
         uart::puts("   ");
       }
-    } else {
+    }
+    else
+    {
       uart::puts("     ");
     }
 
@@ -346,7 +459,8 @@ void printPathReport(uint8_t pathId,
   uart::puts("\r\n");
 }
 
-void generateFullReport() {
+void generateFullReport()
+{
   Memoire24CXXX eeprom;
   uint8_t raw1 = 0;
   uint8_t raw2 = 0;
@@ -390,15 +504,19 @@ void diodePoleReaction(ir_detector::InfraredDetector &ir,
                        drive::DifferentialDrive &robot,
                        line_sensor::DigitalMakerLine &lineSensor,
                        pid::Controller &pidCtrl,
-                       bool &poleDetected) {
+                       bool &poleDetected)
+{
   bool sawPole = false;
-  while (true) {
+  while (true)
+  {
     ir.sample();
-    if (ir.isAtTenInches()) {
+    if (ir.isAtTenInches())
+    {
       sawPole = true;
       break;
     }
-    if (lineSensor.readMask() == kNoLineMask) {
+    if (lineSensor.readMask() == kNoLineMask)
+    {
       break;
     }
 
@@ -410,7 +528,8 @@ void diodePoleReaction(ir_detector::InfraredDetector &ir,
     clk::ms(kMainLoopPeriodMs);
   }
 
-  if (sawPole) {
+  if (sawPole)
+  {
     poleDetected = true;
     robot.stop();
     clk::ms(kDiodePoleInitialPauseMs);
@@ -418,7 +537,8 @@ void diodePoleReaction(ir_detector::InfraredDetector &ir,
     robot.moveForward(kMaxPwmValue);
     clk::ms(kShortForwardKickMs);
 
-    while (!ir.isAtFourInches()) {
+    while (!ir.isAtFourInches())
+    {
       ir.sample();
       uint8_t pct = ir.progressTenToFourPct();
       uint8_t mix =
@@ -445,16 +565,20 @@ void motorPoleReaction(ir_detector::InfraredDetector &ir,
                        drive::DifferentialDrive &robot,
                        line_sensor::DigitalMakerLine &lineSensor,
                        pid::Controller &pidCtrl,
-                       bool &poleDetected) {
+                       bool &poleDetected)
+{
   bool sawPole = false;
-  while (true) {
+  while (true)
+  {
     ir.sample();
-    if (ir.isAtFourInches()) {
+    if (ir.isAtFourInches())
+    {
       sawPole = true;
       break;
     }
 
-    if (lineSensor.readMask() == kNoLineMask) {
+    if (lineSensor.readMask() == kNoLineMask)
+    {
       break;
     }
 
@@ -466,7 +590,8 @@ void motorPoleReaction(ir_detector::InfraredDetector &ir,
     clk::ms(kMainLoopPeriodMs);
   }
 
-  if (sawPole) {
+  if (sawPole)
+  {
     poleDetected = true;
     robot.avoidPole(kPoleApproachSpeed, lineSensor);
   }
@@ -476,15 +601,19 @@ void piezoPoleReaction(ir_detector::InfraredDetector &ir,
                        drive::DifferentialDrive &robot,
                        line_sensor::DigitalMakerLine &lineSensor,
                        pid::Controller &pidCtrl,
-                       bool &poleDetected) {
+                       bool &poleDetected)
+{
   bool sawPole = false;
-  while (true) {
+  while (true)
+  {
     ir.sample();
-    if (ir.isAtFourInches()) {
+    if (ir.isAtFourInches())
+    {
       sawPole = true;
       break;
     }
-    if (lineSensor.readMask() == kNoLineMask) {
+    if (lineSensor.readMask() == kNoLineMask)
+    {
       break;
     }
 
@@ -496,7 +625,8 @@ void piezoPoleReaction(ir_detector::InfraredDetector &ir,
     clk::ms(kMainLoopPeriodMs);
   }
 
-  if (sawPole) {
+  if (sawPole)
+  {
     poleDetected = true;
     robot.stop();
     clk::ms(kPiezoPolePauseMs);
@@ -508,15 +638,19 @@ void switchPoleReaction(ir_detector::InfraredDetector &ir,
                         drive::DifferentialDrive &robot,
                         line_sensor::DigitalMakerLine &lineSensor,
                         pid::Controller &pidCtrl,
-                        bool &poleDetected) {
+                        bool &poleDetected)
+{
   bool sawPole = false;
-  while (true) {
+  while (true)
+  {
     ir.sample();
-    if (ir.isAtFourInches()) {
+    if (ir.isAtFourInches())
+    {
       sawPole = true;
       break;
     }
-    if (lineSensor.readMask() == kNoLineMask) {
+    if (lineSensor.readMask() == kNoLineMask)
+    {
       break;
     }
 
@@ -528,17 +662,20 @@ void switchPoleReaction(ir_detector::InfraredDetector &ir,
     clk::ms(kMainLoopPeriodMs);
   }
 
-  if (sawPole) {
+  if (sawPole)
+  {
     poleDetected = true;
     robot.stop();
     clk::ms(kSwitchPolePauseMs);
 
-    while (true) {
+    while (true)
+    {
       robot.switchChoregraphy(kRotationSpeed, lineSensor);
       robot.stop();
 
       button::Button::interruptTriggered = false;
-      while (!button::Button::interruptTriggered) {
+      while (!button::Button::interruptTriggered)
+      {
         clk::ms(kMainLoopPeriodMs);
       }
       button::Button::interruptTriggered = false;
@@ -546,7 +683,8 @@ void switchPoleReaction(ir_detector::InfraredDetector &ir,
       clk::ms(kSwitchPolePostRotateWaitMs);
 
       ir.sample();
-      if (!ir.isAtFourInches()) {
+      if (!ir.isAtFourInches())
+      {
         robot.moveForward(kMaxPwmValue);
         clk::ms(kMainLoopPeriodMs);
         break;
@@ -555,7 +693,8 @@ void switchPoleReaction(ir_detector::InfraredDetector &ir,
   }
 }
 
-int main() {
+int main()
+{
   uart::init(kUartBaudRate);
   buzzer::init();
   Memoire24CXXX eeprom;
@@ -598,8 +737,10 @@ int main() {
   ledFade.turnGreenOn();
   bool reportMode = false;
 
-  for (uint16_t i = 0; i < kStartupIterations; ++i) {
-    if (button::Button::interruptTriggered) {
+  for (uint16_t i = 0; i < kStartupIterations; ++i)
+  {
+    if (button::Button::interruptTriggered)
+    {
       button::Button::interruptTriggered = false;
       reportMode = true;
       break;
@@ -608,9 +749,11 @@ int main() {
   }
   ledFade.turnOff();
 
-  if (reportMode) {
+  if (reportMode)
+  {
     generateFullReport();
-    while (true) {
+    while (true)
+    {
     }
   }
 
@@ -626,31 +769,37 @@ int main() {
   robot.moveForward(kMaxPwmValue);
   clk::ms(kShortForwardKickMs);
 
-  while (true) {
+  while (true)
+  {
     uint8_t mask = lineSensor.readMask();
 
     State currentState = symbolDetector.getState();
-    if (currentState != lastState) {
+    if (currentState != lastState)
+    {
       lastState = currentState;
     }
 
-    if (symbolDetector.isScanning()) {
+    if (symbolDetector.isScanning())
+    {
       Symbol result = symbolDetector.update(lineSensor,
                                             robot,
                                             pidCtrl,
                                             kFollowSpeed,
                                             kMaxTurnSpeed);
 
-      if (result != Symbol::NONE) {
+      if (result != Symbol::NONE)
+      {
 
-        if (symbolCount < kSymbolHistorySize) {
+        if (symbolCount < kSymbolHistorySize)
+        {
           symbolHistory[symbolCount] = result;
           ++symbolCount;
         }
 
         bool currentPoleDetected = false;
 
-        switch (result) {
+        switch (result)
+        {
         case Symbol::TRIANGLE:
           diodePoleReaction(infraredSensor,
                             ledFade,
@@ -691,19 +840,27 @@ int main() {
           break;
         }
 
-        if (currentPoleDetected) {
-          if (symbolCount == 1) {
+        if (currentPoleDetected)
+        {
+          if (symbolCount == 1)
+          {
             poleDetected1 = true;
-          } else if (symbolCount == 2) {
+          }
+          else if (symbolCount == 2)
+          {
             poleDetected2 = true;
           }
         }
       }
-    } else if (mask == kNoLineMask) {
+    }
+    else if (mask == kNoLineMask)
+    {
       bool found = false;
       robot.moveForward(kScanSpeed);
-      for (uint16_t i = 0; i < kGapForwardIterations; ++i) {
-        if (lineSensor.readMask() != kNoLineMask) {
+      for (uint16_t i = 0; i < kGapForwardIterations; ++i)
+      {
+        if (lineSensor.readMask() != kNoLineMask)
+        {
           found = true;
           break;
         }
@@ -711,27 +868,33 @@ int main() {
       }
       robot.stop();
 
-      if (found) {
+      if (found)
+      {
         continue;
       }
 
       robot.turnLeft(kRotationSpeed);
-      for (uint16_t i = 0; i < kLeftScanIterations; ++i) {
-        if (lineSensor.readMask() != kNoLineMask) {
+      for (uint16_t i = 0; i < kLeftScanIterations; ++i)
+      {
+        if (lineSensor.readMask() != kNoLineMask)
+        {
           found = true;
           break;
         }
         clk::ms(kMainLoopPeriodMs);
       }
 
-      if (found) {
+      if (found)
+      {
 
-        if (symbolCount < kSymbolHistorySize) {
+        if (symbolCount < kSymbolHistorySize)
+        {
           symbolHistory[symbolCount] = Symbol::SWITCH_LEFT;
           ++symbolCount;
         }
 
-        for (uint16_t k = 0; k < kPostSwitchFollowIterations; ++k) {
+        for (uint16_t k = 0; k < kPostSwitchFollowIterations; ++k)
+        {
           line_follow::suivreLignePID(lineSensor.readMask(),
                                       robot,
                                       pidCtrl,
@@ -746,10 +909,14 @@ int main() {
                            lineSensor,
                            pidCtrl,
                            currentPoleDetected);
-        if (currentPoleDetected) {
-          if (symbolCount == 1) {
+        if (currentPoleDetected)
+        {
+          if (symbolCount == 1)
+          {
             poleDetected1 = true;
-          } else if (symbolCount == 2) {
+          }
+          else if (symbolCount == 2)
+          {
             poleDetected2 = true;
           }
         }
@@ -757,22 +924,27 @@ int main() {
       }
 
       robot.turnRight(kRotationSpeed);
-      for (uint16_t i = 0; i < kRightScanIterations; ++i) {
-        if (lineSensor.readMask() != kNoLineMask) {
+      for (uint16_t i = 0; i < kRightScanIterations; ++i)
+      {
+        if (lineSensor.readMask() != kNoLineMask)
+        {
           found = true;
           break;
         }
         clk::ms(kMainLoopPeriodMs);
       }
 
-      if (found) {
+      if (found)
+      {
 
-        if (symbolCount < kSymbolHistorySize) {
+        if (symbolCount < kSymbolHistorySize)
+        {
           symbolHistory[symbolCount] = Symbol::SWITCH_RIGHT;
           ++symbolCount;
         }
 
-        for (uint16_t k = 0; k < kPostSwitchFollowIterations; ++k) {
+        for (uint16_t k = 0; k < kPostSwitchFollowIterations; ++k)
+        {
           line_follow::suivreLignePID(lineSensor.readMask(),
                                       robot,
                                       pidCtrl,
@@ -787,10 +959,14 @@ int main() {
                            lineSensor,
                            pidCtrl,
                            currentPoleDetected);
-        if (currentPoleDetected) {
-          if (symbolCount == 1) {
+        if (currentPoleDetected)
+        {
+          if (symbolCount == 1)
+          {
             poleDetected1 = true;
-          } else if (symbolCount == 2) {
+          }
+          else if (symbolCount == 2)
+          {
             poleDetected2 = true;
           }
         }
@@ -803,21 +979,27 @@ int main() {
       ledFade.turnOff();
 
       button::Button::interruptTriggered = false;
-      while (!button::Button::interruptTriggered) {
+      while (!button::Button::interruptTriggered)
+      {
         ledFade.turnRedOn();
-        for (uint8_t k = 0; k < kReportBlinkIterations; ++k) {
-          if (button::Button::interruptTriggered) {
+        for (uint8_t k = 0; k < kReportBlinkIterations; ++k)
+        {
+          if (button::Button::interruptTriggered)
+          {
             break;
           }
           clk::ms(kMainLoopPeriodMs);
         }
-        if (button::Button::interruptTriggered) {
+        if (button::Button::interruptTriggered)
+        {
           break;
         }
 
         ledFade.turnGreenOn();
-        for (uint8_t k = 0; k < kReportBlinkIterations; ++k) {
-          if (button::Button::interruptTriggered) {
+        for (uint8_t k = 0; k < kReportBlinkIterations; ++k)
+        {
+          if (button::Button::interruptTriggered)
+          {
             break;
           }
           clk::ms(kMainLoopPeriodMs);
@@ -836,21 +1018,30 @@ int main() {
 
       uint8_t pathId = encodedValue & kPathIdMask;
 
-      if (pathId == kPathId1) {
+      if (pathId == kPathId1)
+      {
         addressToWrite = kPath1EepromAddress;
-      } else if (pathId == kPathId2) {
+      }
+      else if (pathId == kPathId2)
+      {
         addressToWrite = kPath2EepromAddress;
-      } else if (pathId == kPathId3) {
+      }
+      else if (pathId == kPathId3)
+      {
         addressToWrite = kPath3EepromAddress;
       }
 
-      if (addressToWrite != 0xFFFF) {
+      if (addressToWrite != 0xFFFF)
+      {
         eeprom.ecriture(addressToWrite, encodedValue);
       }
 
-      while (true) {
+      while (true)
+      {
       }
-    } else {
+    }
+    else
+    {
       symbolDetector.update(lineSensor,
                             robot,
                             pidCtrl,
